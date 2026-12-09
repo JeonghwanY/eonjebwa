@@ -1,4 +1,4 @@
-# 모임날
+# 언제봐
 
 후보 날짜를 등록해 링크를 공유하면, 친구들이 로그인 없이 가능한 날을 투표할 수 있습니다. 날짜별로 참석 가능한 사람 수와 닉네임이 표시됩니다. 투표를 제출한 브라우저에서 같은 링크를 다시 열면 선택을 수정할 수 있습니다.
 
@@ -15,34 +15,25 @@ npm test
 
 ## GitHub에서 Cloudflare로 자동 배포
 
-1. Cloudflare에 로그인한 뒤 D1 데이터베이스를 만듭니다. 같은 이름의 데이터베이스를 이미 만들었다면 해당 데이터베이스의 ID를 사용하세요.
+1. Cloudflare에 로그인합니다. [wrangler.jsonc](wrangler.jsonc)에는 운영용 `eonjebwa` D1이 연결되어 있습니다. 다른 계정에 배포할 때는 그 계정에서 새 D1을 만들고 설정의 `database_id`를 바꿉니다.
 
    ```sh
    npx --yes wrangler@4 login
-   npx --yes wrangler@4 d1 create moimnal --location apac
    ```
 
-2. 생성 결과의 `database_id`를 [wrangler.jsonc](wrangler.jsonc)의 `00000000-0000-0000-0000-000000000000` 자리에 넣고 스키마를 적용합니다.
+2. 원격 D1에 스키마를 적용합니다.
 
    ```sh
    npx --yes wrangler@4 d1 migrations apply DB --remote
    ```
 
-3. GitHub에 빈 저장소를 만든 뒤 소스를 올립니다. 아래의 `YOUR-ACCOUNT`와 `YOUR-REPO`를 실제 값으로 바꾸세요.
+3. 실제 D1 ID가 들어간 `wrangler.jsonc`와 앱 소스를 GitHub 저장소의 `main`에 올립니다.
 
-   ```sh
-   git init -b main
-   git add .gitignore README.md package.json wrangler.jsonc migrations public scripts src
-   git commit -m "Build shared date polling app"
-   git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPO.git
-   git push -u origin main
-   ```
-
-4. Cloudflare 대시보드의 **Workers & Pages → Create application → GitHub**에서 해당 저장소를 선택하고 아래 설정으로 배포합니다. 이미 `moimnal` Worker가 있다면 해당 Worker의 **Settings → Build**에서 저장소를 연결합니다.
+4. Cloudflare 대시보드의 **Workers & Pages → Create application → GitHub**에서 `JeonghwanY/eonjebwa` 저장소를 선택하고 아래 설정으로 배포합니다. 이미 `eonjebwa` Worker가 있다면 해당 Worker의 **Settings → Build**에서 저장소를 연결합니다.
 
    | 설정 | 값 |
    | --- | --- |
-   | Worker 이름 | `moimnal` |
+   | Worker 이름 | `eonjebwa` |
    | Production branch | `main` |
    | Build command | `npm test` |
    | Deploy command | `npx --yes wrangler@4 deploy` |

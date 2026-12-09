@@ -1,0 +1,18 @@
+{
+  "name": "eonjebwa",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-04-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/p/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "eonjebwa",
+      "database_id": "ae5c193d-323e-44f0-a4d0-c7427660e40d"
+    }
+  ]
+}

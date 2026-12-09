@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="가능한 날을 모아 가장 좋은 모임 날짜를 정해요.">
+  <meta name="theme-color" content="#123d2d">
+  <title>언제봐 · 날짜 투표</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>언제봐</a>
+    <span class="header-label">모임 날짜 투표</span>
+  </header>
+  <main id="app" aria-busy="true"></main>
+  <footer>언제봐</footer>
+  <template id="create-view">
+    <section class="hero">
+      <div>
+        <p class="hero-label">우리의 다음 약속</p>
+        <h1>우리, 언제 모일까?</h1>
+        <p>후보 날짜를 골라 링크를 보내세요.<br>친구들이 가능한 날을 모아 볼 수 있어요.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-calendar">
+          <div class="art-grid"><i></i><i></i><i></i><i></i><i class="art-selected">✓</i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="art-spark">✦</div>
+      </div>
+    </section>
+    <form id="create-form" class="card">
+      <h2>날짜 투표 만들기</h2>
+      <label for="title">모임 이름</label>
+      <input id="title" name="title" type="text" placeholder="예: 이번 달 저녁 모임" maxlength="60" required>
+      <fieldset>
+        <legend>후보 날짜</legend>
+        <p class="muted field-hint">달력에서 가능한 날짜를 2~10개 골라 주세요.</p>
+        <div class="calendar">
+          <div class="calendar-nav">
+            <button class="icon-button" type="button" id="previous-month" aria-label="이전 달">‹</button>
+            <strong id="calendar-month" aria-live="polite"></strong>
+            <button class="icon-button" type="button" id="next-month" aria-label="다음 달">›</button>
+          </div>
+          <div class="calendar-grid weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div id="calendar-days" class="calendar-grid"></div>
+        </div>
+        <div id="chosen-dates" class="chips" aria-live="polite"></div>
+      </fieldset>
+      <p class="form-message" id="create-message" role="status"></p>
+      <button class="primary" type="submit">투표 링크 만들기</button>
+    </form>
+  </template>
+  <template id="poll-view">
+    <section class="hero poll-hero">
+      <div>
+        <p class="hero-label">우리의 다음 약속</p>
+        <h1 id="poll-title"></h1>
+        <p>참석할 수 있는 날을 모두 골라 주세요.</p>
+      </div>
+      <div class="share">
+        <button class="secondary" type="button" id="copy-link">링크 복사</button>
+        <p id="share-message" role="status"></p>
+      </div>
+    </section>
+    <div class="poll-grid">
+      <form id="vote-form" class="card">
+        <h2>가능한 날 투표하기</h2>
+        <label for="nickname">닉네임</label>
+        <input id="nickname" name="nickname" placeholder="친구들이 알아볼 이름" maxlength="20" autocomplete="nickname" required>
+        <fieldset>
+          <legend>참석 가능한 날짜</legend>
+          <div class="options" id="vote-dates"></div>
+          <label class="option unavailable"><input type="checkbox" id="no-dates"> 가능한 날이 없어요</label>
+        </fieldset>
+        <p class="form-message" id="vote-message" role="status"></p>
+        <button class="primary" type="submit" id="save-vote">투표하기</button>
+      </form>
+      <section class="card" aria-labelledby="results-title">
+        <div class="results-heading">
+          <h2 id="results-title">투표 결과</h2>
+          <button class="subtle" id="refresh" type="button">새로고침</button>
+        </div>
+        <p class="muted results-summary" id="result-summary" role="status"></p>
+        <div id="results"></div>
+      </section>
+    </div>
+  </template>
+</body>
+</html>
